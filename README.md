@@ -12,7 +12,7 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-v6.4.0-6d28d9" alt="Version v6.4.0" />
+    <img src="https://img.shields.io/badge/version-v2.0-6d28d9" alt="Version v2.0" />
     <img src="https://img.shields.io/badge/license-MIT-0d9488" alt="MIT License" />
     <img src="https://img.shields.io/badge/competition-AIBC%202026%20%C2%B7%20DemandIQ-1e293b" alt="AIBC 2026 DemandIQ" />
   </p>
