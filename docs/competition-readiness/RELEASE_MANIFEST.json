@@ -1,0 +1,51 @@
+{
+  "releaseCandidate": "v6.4-final-ux",
+  "baseline": "v6.3",
+  "deployArtifact": "karbaar-v6.4-netlify.zip",
+  "deployBytes": 1394221,
+  "deploySha256": "be637c3cb8bec2621fd697d3003a00cfabd6e48adfbe1d14baf5ce8fbdaf9a68",
+  "changedProductionFiles": [
+    "public/index.html",
+    "public/js/auth-shell.js",
+    "public/js/judge-center.js"
+  ],
+  "productionHashes": {
+    "public/_redirects": "124da6318fc07c49aa77f8682c1498b59a64a91ee910944f3619dca6ec74ca5b",
+    "public/assets/apple-touch-icon.png": "56bf464d1a9a63c3527c1191788e1ea753d7422e07b9f154c50416a574f33e13",
+    "public/assets/favicon.ico": "892026c40aa2880b688adf8d96cac5b9852deff13006db2703441739996415ea",
+    "public/assets/karbaar-icon-192.png": "19c444852f17a90bdad62ab89816a3776bdec530092b067782f9bf3478489f14",
+    "public/assets/karbaar-icon-32.png": "203d992a92c86f3d001157bcabf3f559acdb2ff4e54d73ac140d4a449c698e9e",
+    "public/assets/karbaar-icon-512.png": "0177ea505818966b2bd5218663939f4322e367ae945e83cc0b6914e71112406a",
+    "public/assets/karbaar-icon-maskable-512.png": "0177ea505818966b2bd5218663939f4322e367ae945e83cc0b6914e71112406a",
+    "public/assets/karbaar-wordmark-light.png": "8709e25ef92fc8bb1782290160ef1c55797022977d59cd004e8312367cca845a",
+    "public/assets/karbaar-wordmark.png": "6113ccf7fcd68aa72eb7f5416b2d06758db15263fc1525a763d9b7ea7a61440d",
+    "public/assets/og-image.png": "2373b3a6a5ef7baf4244029639d23e89435d4647fd5a6508f1f45c0cd34d3c9e",
+    "public/favicon.ico": "892026c40aa2880b688adf8d96cac5b9852deff13006db2703441739996415ea",
+    "public/icon-192.png": "0177ea505818966b2bd5218663939f4322e367ae945e83cc0b6914e71112406a",
+    "public/icon-512.png": "0177ea505818966b2bd5218663939f4322e367ae945e83cc0b6914e71112406a",
+    "public/index.html": "1f1bb23b4f4f15d64d9ca03c992f39576200dd1fcd4d08dadd43a3eee7d8c1f7",
+    "public/js/ai-engine.js": "25fb8c9989fb76f7bcf2482208e597d65d5362f84d44a1c8b46cb0af1825abdf",
+    "public/js/auth-shell.js": "f098d89f8c323abd9e0c3552d1459f1a237f54249dccea96f64f873617df3d87",
+    "public/js/demandiq.js": "4647ec801cd5ff94b0e9b855073c190589bb940c8607862c66ba5cfae77270ba",
+    "public/js/judge-center.js": "48337fd87602d5d00761dd31a22b803170be43d56ea5ae1155c66ae7b834f7a6",
+    "public/js/store.js": "82ac9ec8b6e4642dbe7ee39abb1431a74beea3667b4857dba02ba71f615895eb",
+    "public/js/ui-views.js": "f4e53c5bb28c80c43917f4baf27b769ed6a47d82f76bc2bac88b1189845c09bd",
+    "public/logo.png": "a531c6b039f9c6a5a4ad9f4a35abf2993afe7b418172109010e01678772beaba",
+    "public/manifest.webmanifest": "521be58a3236e181e5c2f5d9fa5cdaa0c697903cdf5194b3b9593d4db8404843",
+    "netlify.toml": "e98ad1792500c2d6d33c81e5864c8e9d45e5b2ec68b6071e917ed76a6aca5df5",
+    "netlify/functions/karbaar-ai.js": "eab10d2bf4866ee25e712d61f488352a8376c8253a0fd8457adf6b468d0c5c8d",
+    "public/robots.txt": "06eb30bc753b225c395d7e33e8eea613718756e43f50c3fcabd7be5a2a274c8e"
+  },
+  "testResults": {
+    "allLocal": "PASS exit 0",
+    "financial": "24/24",
+    "security": "23/23 mocked",
+    "inline": "24/24 VM",
+    "dashboard": "13/13 VM",
+    "kpi": "14/14 markup/VM",
+    "finalUX": "19/19 markup/VM",
+    "browserV6.4": "BLOCKED \u2014 ERR_BLOCKED_BY_ADMINISTRATOR",
+    "liveGemini": "NOT RUN"
+  },
+  "deploymentStatus": "NOT DEPLOYED"
+}

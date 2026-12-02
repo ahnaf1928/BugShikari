@@ -1,8 +1,8 @@
-# KarBaar AI — Automated Test Results Log (Production Verification)
+# KarBaar AI — Automated Test Results Log (Local Deterministic / Sandbox Verification)
 
 **Execution Engine:** Portable Standalone Node.js v20.18.0  
 **Test Suite:** 24 Financial Integrity, Accounting, Concurrency & Security Tests  
-**Result:** **24/24 Tests PASSED (100% Empirical Pass Rate)**  
+**Result:** **24/24 deterministic local harness tests passed; this is not a field reliability guarantee**  
 **Verification Date:** 2026-11-20  
 
 ---
@@ -119,7 +119,7 @@
 ### [T20] AI network failure handled transparently with local fallback — ✅ **PASS**
 - **Expected:** Returns local answer gracefully with offline badge.
 - **Actual:** `Source: "Karbaar AI · হিসাব সহকারী (লোকাল ইঞ্জিন)", Preview: "রহমান ভাই, আমি স্টক, কেনার পরামর্শ, লাভ, বাকি আদায..."`
-- **Evidence / Assertion:** _localAnswer provides 100% offline uptime when cloud network is unreachable_
+- **Evidence / Assertion:** _localAnswer provides a local fallback response while the app is loaded when cloud network is unreachable; full offline/app-shell uptime is not independently verified_
 
 ### [T21] Local data persists after refresh — ✅ **PASS**
 - **Expected:** All 6 storage partitions saved and 100% reconstructed without data loss.

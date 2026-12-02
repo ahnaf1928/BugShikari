@@ -1,0 +1,31 @@
+
+> karbaar-ai@2.0.0 test:smoke
+> node tests/test_routes_and_ui.js
+
+/tmp/k64/tests/e2e_cdp.js:350
+        finish(new Error(`Browser exited prematurely with code ${code}. stderr:\n${stderrBuf}`));
+               ^
+
+Error: Browser exited prematurely with code 1. stderr:
+[7636:7636:1202/230318.510074:ERROR:content/browser/zygote_host/zygote_host_impl_linux.cc:101] Running as root without --no-sandbox is not supported. See https://crbug.com/638180.
+
+    at ChildProcess.<anonymous> (/tmp/k64/tests/e2e_cdp.js:350:16)
+    at Object.onceWrapper (node:events:633:26)
+    at ChildProcess.emit (node:events:518:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+
+Node.js v22.16.0
+
+
+> karbaar-ai@2.0.0 test:smoke
+> node tests/test_routes_and_ui.js
+
+/tmp/k64/tests/e2e_cdp.js:550
+    const navigation = await this.send('Page.navigate', { url }); if(navigation.errorText) throw new Error('Navigation failed: '+url+' '+navigation.errorText);
+                                                                                                 ^
+
+Error: Navigation failed: http://127.0.0.1:39411/audit net::ERR_BLOCKED_BY_ADMINISTRATOR
+    at CDPClient.navigate (/tmp/k64/tests/e2e_cdp.js:550:98)
+    at async /tmp/k64/tests/test_routes_and_ui.js:12:5
+
+Node.js v22.16.0
