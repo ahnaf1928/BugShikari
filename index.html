@@ -3623,6 +3623,8 @@
           else if (prodUnit === 'লিটার' && inputUnit === 'মিলি') qty = roundQty(qty / 1000);
           else if (prodUnit === 'গ্রাম' && inputUnit === 'কেজি') qty = roundQty(qty * 1000);
           else if (prodUnit === 'মিলি' && inputUnit === 'লিটার') qty = roundQty(qty * 1000);
+          else if (prodUnit === 'বোতল' && inputUnit === 'লিটার' && /(১\s*লি|1\s*l)/i.test(prod.name || '')) { /* 1L bottle == 1 litre */ }
+          else if (prodUnit === 'বোতল' && inputUnit === 'মিলি' && /(১\s*লি|1\s*l)/i.test(prod.name || '')) qty = roundQty(qty / 1000);
           else if (!(prodUnit === 'বোতল' && inputUnit === 'পিস')) return fail(prod.name + ' — সঠিক একক উল্লেখ করুন।');
         }
         if (!validQty(qty)) return fail('পণ্যের পরিমাণ সঠিক নয়।');
