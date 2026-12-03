@@ -3462,10 +3462,10 @@
             'x-karbaar-shop': 'karbaar-demo-shop-bd-01'
           },
           body: JSON.stringify(payload)
-        }, 20000);
+        }, 35000);
         let j = null;
         try { j = await r.json(); } catch (e) { j = null; }
-        if (r.ok && j && j.text) return { text: j.text, truncated: j.finishReason === 'MAX_TOKENS', via: 'proxy', model: j.model };
+        if (r.ok && j && j.text) { lastCloudSuccessAt = Date.now(); return { text: j.text, truncated: j.finishReason === 'MAX_TOKENS', via: 'proxy', model: j.model }; }
         if (r.ok && !j) { issue('proxy-missing', r.status); } // SPA fallback returned HTML: no function here
         else if (r.status === 404 || r.status === 405) { issue('proxy-missing', r.status); }
         else if (r.status === 503) { issue('proxy-unconfigured', 503); }
@@ -3988,19 +3988,30 @@
       } catch (e) { issue('network'); }
       setEngineStatus('local');
     }
+    let aiProbeSeq = 0;
+    let lastCloudSuccessAt = 0;
     async function testAiConnection() {
+      const seq = ++aiProbeSeq;
+      const startedAt = Date.now();
       const detail = document.getElementById('ai-status-detail');
       if (detail) detail.textContent = 'পরীক্ষা চলছে…';
       const pendingDetail=document.getElementById('settings-ai-detail');if(pendingDetail)pendingDetail.textContent='পরীক্ষা চলছে…';
       cloudBlockedUntil = 0; proxySkip = false;
       const r = await callCloudAI('Reply with the word: KARBAAR_READY', [{ role: 'user', parts: [{ text: 'ping' }] }]);
+      if (seq !== aiProbeSeq || lastCloudSuccessAt > startedAt) return;
       if (r && r.text && r.text.trim()==='KARBAAR_READY') {
+        lastCloudSuccessAt = Date.now();
         setEngineStatus('cloud');
         if (detail) detail.textContent = '✅ অনলাইন AI সংযুক্ত (Gemini · সার্ভার প্রক্সি)';
         showToast('অনলাইন AI সংযুক্ত হয়েছে!', 'success');
       } else {
-        setEngineStatus('local');
-        if (detail) detail.textContent = '❌ ' + describeIssue();
+        if (lastCloudSuccessAt > 0 && lastIssue && [502, 504].includes(lastIssue.status)) {
+          setEngineStatus('ready');
+          if (detail) detail.textContent = '⚠️ সাময়িক বিলম্ব/টাইমআউট (' + describeIssue() + ') — লোকাল ব্যাকআপ সচল';
+        } else {
+          setEngineStatus('local');
+          if (detail) detail.textContent = '❌ ' + describeIssue();
+        }
         showToast('অনলাইন AI সংযুক্ত হয়নি — সংযোগের অবস্থা দেখুন।', 'error');
       }
       const settingsDetail=document.getElementById('settings-ai-detail');if(settingsDetail)settingsDetail.textContent=detail?.textContent||'';
