@@ -3998,13 +3998,14 @@
       const pendingDetail=document.getElementById('settings-ai-detail');if(pendingDetail)pendingDetail.textContent='পরীক্ষা চলছে…';
       cloudBlockedUntil = 0; proxySkip = false;
       const r = await callCloudAI('Reply with the word: KARBAAR_READY', [{ role: 'user', parts: [{ text: 'ping' }] }]);
-      if (seq !== aiProbeSeq || lastCloudSuccessAt > startedAt) return;
+      if (seq !== aiProbeSeq) return;
       if (r && r.text && r.text.trim()==='KARBAAR_READY') {
         lastCloudSuccessAt = Date.now();
         setEngineStatus('cloud');
         if (detail) detail.textContent = '✅ অনলাইন AI সংযুক্ত (Gemini · সার্ভার প্রক্সি)';
         showToast('অনলাইন AI সংযুক্ত হয়েছে!', 'success');
       } else {
+        if (lastCloudSuccessAt > startedAt) return;
         if (lastCloudSuccessAt > 0 && lastIssue && [502, 504].includes(lastIssue.status)) {
           setEngineStatus('ready');
           if (detail) detail.textContent = '⚠️ সাময়িক বিলম্ব/টাইমআউট (' + describeIssue() + ') — লোকাল ব্যাকআপ সচল';
