@@ -1,0 +1,13 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/karbaar-ai.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/.netlify/functions/karbaar-ai", "destination": "/api/karbaar-ai" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
