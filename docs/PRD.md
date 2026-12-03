@@ -1,6 +1,6 @@
 # 📋 Product Requirements Document (PRD) — KarBaar (কারবার)
 
-> **Document Version:** 2.0.0 (Production Candidate)  
+> **Document Version:** 2.0.0 (Competition Prototype / Production Roadmap)
 > **Target Domain:** CommerceSphere AI | **Challenge:** DemandIQ  
 > **Team:** BugShikari  
 > **Target Audience:** Micro, Small & Medium Enterprise (CMSME) Retailers in Bangladesh  
@@ -53,9 +53,9 @@ Bangladesh has approximately **7.8 million Cottage, Micro, Small, and Medium Ent
 | **F05: Digital Baki** | WhatsApp Automated Dunning | Generates polite, culturally respectful Bengali reminder templates and opens WhatsApp Web/App in 1 click. | P0 (Must Have) |
 | **F06: DemandIQ** | Seasonal Stock Predictor | Analyzes upcoming festivals (Ramadan, Eid-ul-Fitr, Winter) to forecast SKU surges and prevent stockouts. | P0 (Must Have) |
 | **F07: Safety & UX** | Single-Click Undo (LIFO) | Immediate rollback of mistakenly committed sales, restoring inventory counts and ledger numbers. | P0 (Must Have) |
-| **F08: Security** | Zero Client Key Leakage | Backend Serverless AI Proxy hides Gemini API credentials completely from client-side network inspectors. | P0 (Must Have) |
+| **F08: Security** | Zero Client Key Leakage (Audited Local Build) | Backend Serverless AI Proxy keeps the configured Gemini API credential out of client source; hosted parity and production deployment remain separate verification gates. | P0 (Must Have) |
 | **F09: Offline Engine** | Hybrid Edge Resilience | Fallback local rule-based intelligence when internet is offline or API quota is throttled. | P1 (Must Have) |
-| **F10: Data Sovereignty** | Local JSON Backup/Restore | One-click encrypted JSON export and import for 100% merchant data portability. | P1 (Should Have) |
+| **F10: Data Sovereignty** | Local JSON Backup/Restore | One-click plain JSON export/import for merchant data portability; encryption at rest is not implemented in this prototype. | P1 (Should Have) |
 
 ---
 
@@ -66,7 +66,7 @@ Bangladesh has approximately **7.8 million Cottage, Micro, Small, and Medium Ent
    - Voice parsing and confirmation card render time $< 450\text{ms}$.
    - Zero-build client bundle size $< 300\text{KB}$ uncompressed.
 2. **Reliability & Availability:**
-   - 100% uptime through static Edge CDN distribution (Netlify).
+   - Target: static Edge CDN distribution (Netlify); uptime and deployment availability not independently verified.
    - Graceful offline degradation for all core bookkeeping functions.
 3. **Security & Rate Limiting:**
    - Strict serverless rate limiting: maximum 20 requests per minute per IP address.
@@ -81,7 +81,7 @@ Bangladesh has approximately **7.8 million Cottage, Micro, Small, and Medium Ent
 ## 5. Scope & Success Metrics (Hackathon Evaluation Criteria)
 
 - **MVP Scope:** Full Voice-to-Sale flow, Digital Baki ledger with WhatsApp reminder, DemandIQ stock forecast, 24/24 verified financial audit tests, and responsive dark/light UI.
-- **Success Criteria:**
-  - Zero hallucination on financial numbers (100% test pass rate).
-  - Client API key exposure: **0%**.
+- **Success Criteria / Measurement Boundaries:**
+  - No silent accounting mutation from the LLM; deterministic financial invariants are measured by the local test suite (`24/24` PASS), not a guarantee of zero model hallucination in every field interaction.
+  - Client API key exposure: **0% in the audited local source/test boundary**; hosted deployment parity must be verified separately.
   - Preliminary pitch compliance: exactly 3-minute video presentation adhering to AIBC guidelines.

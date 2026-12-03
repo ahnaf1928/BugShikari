@@ -1,0 +1,17 @@
+{
+  "releaseCandidate": "v4.0-rc1",
+  "createdAt": "2026-12-03T03:21:37+06:00",
+  "gitBranch": "main",
+  "gitCommit": "6a71540",
+  "artifact": "karbaar-release-v4.zip",
+  "artifactBytes": 223532,
+  "artifactSha256": "30D4C23240A6177164029DE138CD2BB6E5DE97F14C6866BB3F8826BF27CEE67C",
+  "testResults": {
+    "npmTest": "PASS (syntax + 24/24 modular financial + health)",
+    "testSecurity": "PASS (6/6 API security checks)",
+    "testDemandIQ": "PASS (5 synthetic demand patterns, leakage-free walk-forward)",
+    "testSmoke": "PASS (Windows Chrome/CDP: routes, 0 overflow, 0 broken icons)",
+    "tier1E2E": "70/70 PASS (Windows Chrome/CDP, tests/e2e_tier1_phase01z_final.json)"
+  },
+  "deploymentStatus": "NOT DEPLOYED (awaiting owner approval)"
+}

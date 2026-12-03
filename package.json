@@ -1,0 +1,25 @@
+{
+  "name": "karbaar-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "KarBaar AI — Voice-First Bengali SME Accounting & Inventory Copilot (AIBC 2026)",
+  "scripts": {
+    "test:financial": "node tests/test_runner_node.js",
+    "test:health": "node tests/test_health_and_routes.js",
+    "test:smoke": "node tests/test_routes_and_ui.js",
+    "test:security": "node tests/test_api_security.js",
+    "test:demandiq": "node tests/test_demandiq.js",
+    "test:e2e:tier1": "node tests/e2e_runner.js --tier=1",
+    "test:syntax": "node --check js/store.js && node --check js/ai-engine.js && node --check js/ui-views.js && node --check js/auth-shell.js && node --check js/judge-center.js && node --check netlify/functions/karbaar-ai.js && node --check js/demandiq.js",
+    "test": "npm run test:syntax && npm run test:financial && npm run test:health",
+    "test:inline": "node tests/test_inline_runtime.js",
+    "test:browser:runtime": "node tests/test_runtime_v6.js",
+    "test:all-local": "npm test && npm run test:security && npm run test:demandiq && npm run test:inline && npm run test:dashboard && npm run test:kpi && npm run test:ux-final",
+    "test:dashboard": "node tests/test_dashboard_presentation.js",
+    "test:kpi": "node tests/test_kpi_navigation.js",
+    "test:kpi:browser": "node tests/test_kpi_browser.js",
+    "test:ux-final": "node tests/test_ux_final.js",
+    "build": "node scripts/build.js",
+    "verify:build": "node scripts/verify-build.js"
+  }
+}

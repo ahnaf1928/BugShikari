@@ -1,6 +1,6 @@
 # 🏛️ System Architecture & Engineering Blueprint — KarBaar (কারবার)
 
-> **Document Version:** 2.0.0 (Production Architecture)  
+> **Document Version:** 2.0.0 (Competition Prototype / Target Production Architecture)  
 > **Target Domain:** CommerceSphere AI | **Challenge:** DemandIQ  
 > **Team:** BugShikari  
 
@@ -8,7 +8,7 @@
 
 ## 1. Architectural Overview & System Topology
 
-KarBaar is architected as an **Offline-First Progressive Web Application (PWA) with a Secure Serverless AI Proxy**. It decouples intensive generative AI processing from deterministic financial accounting, guaranteeing zero API key leakage and millisecond transaction finality.
+KarBaar is architected as a **Progressive Web Application (PWA) with a serverless AI proxy boundary** (local fallback while the app is loaded is verified; full offline/app-shell uptime is not independently verified). It decouples intensive generative AI processing from deterministic financial accounting. The proxy keeps the configured upstream API key out of client source; production caller authentication, tenant isolation, and distributed abuse controls are not yet verified.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────┐
@@ -37,7 +37,7 @@ KarBaar is architected as an **Offline-First Progressive Web Application (PWA) w
 │                    NETLIFY SERVERLESS SECURITY PROXY LAYER                     │
 │  ┌──────────────────────────────────────────────────────────────────────────┐  │
 │  │ Runtime: Node.js 18.x / 20.x Serverless Container                        │  │
-│  │ - In-Memory Sliding Window Rate Limiter (20 req/min/IP) [HTTP 429]       │  │
+│  │ - In-Memory Sliding Window Limiter (20 req/min/IP/instance) [HTTP 429]  │  │
 │  │ - Hard Payload Size Guard (50,000 bytes max) [HTTP 413]                  │  │
 │  │ - Environment Security Injection: `process.env.GEMINI_API_KEY`          │  │
 │  │ - Fallback Model Orchestrator: Gemini 3.5 Flash Lite ──► Gemini 3.5 Flash Lite     │  │
@@ -83,7 +83,7 @@ Financial numbers are **never calculated by the LLM**. The LLM acts purely as an
 | Threat Vector | Mitigation Strategy | Implementation |
 | :--- | :--- | :--- |
 | **API Key Theft** | Zero Client-Side Keys | All Gemini calls routed through `karbaar-ai.js`. Key stored strictly in Netlify Environment Variables. |
-| **DDoS & Scraping** | Sliding-Window Rate Limiting | In-memory IP tracking rejecting $> 20\text{ requests/min}$ with `HTTP 429 Retry-After: 60`. |
+| **Basic abuse / quota pressure** | Sliding-Window Rate Limiting | In-memory per-instance IP tracking rejects $> 20\text{ requests/min}$ with `HTTP 429 Retry-After: 60`; this is not distributed DDoS protection. |
 | **Buffer Overflow / DoS** | Strict Payload Inspection | Enforced 50KB request body size limit; rejects large payloads with `HTTP 413 Payload Too Large`. |
 | **Clickjacking & XSS** | Hardened Security Headers | `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`. |
 | **Microphone Hijacking** | Permissions Policy | `Permissions-Policy: microphone=(self)` prevents malicious third-party iframes from accessing mic. |

@@ -13,8 +13,8 @@ The `karbaar-ai` serverless function acts as an air-gapped security proxy betwee
 ### 1.1 Endpoint Overview
 - **Path:** `POST /.netlify/functions/karbaar-ai`
 - **Content-Type:** `application/json`
-- **Authentication:** Injected server-side via `process.env.GEMINI_API_KEY` (Never exposed to client)
-- **Rate Limit:** 20 requests per minute per IP address
+- **Upstream credential:** Injected server-side via `process.env.GEMINI_API_KEY` (never exposed to client); this is not caller or tenant authentication.
+- **Rate Limit:** 20 requests per minute per IP address per warm function instance; distributed enforcement is not verified.
 
 ---
 
@@ -23,7 +23,7 @@ The `karbaar-ai` serverless function acts as an air-gapped security proxy betwee
 #### Request Headers
 ```http
 POST /.netlify/functions/karbaar-ai HTTP/1.1
-Host: karbaar.netlify.app
+Expected host: karbaar.netlify.app (deployment status not independently verified)
 Content-Type: application/json
 Accept: application/json
 ```

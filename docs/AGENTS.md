@@ -26,7 +26,7 @@
 ## 3. Security & Anti-Exfiltration Boundaries
 * **Serverless API Key Isolation:** Client-side scripts must never store production master Gemini API keys in plain text. Always route through Netlify Serverless Functions (`/.netlify/functions/karbaar-ai`) with server-side environment variables (`GEMINI_API_KEY`).
 * **Input Sanitization:** Sanitize all user inputs using `escapeHtml()` before rendering to innerHTML to prevent XSS.
-* **Zero PII Leakage:** Customer phone numbers and balances must never be transmitted to third-party telemetry or ad-trackers.
+* **PII Minimization Boundary:** Customer phone numbers and balances must never be transmitted to third-party telemetry or ad-trackers; optional AI paths must follow the limitations documented in `submission/SECURITY_AND_DATA.md`.
 
 ---
 

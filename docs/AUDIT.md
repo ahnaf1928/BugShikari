@@ -3,13 +3,13 @@
 > **Document Version:** 2.0.0 (Audited & Verified)  
 > **Target Domain:** CommerceSphere AI | **Challenge:** DemandIQ  
 > **Team:** BugShikari  
-> **Audit Status:** **24/24 TESTS PASSED (100% Reliability)**  
+> **Audit Status:** **24/24 deterministic tests passed (local harness evidence; not a field reliability guarantee)**  
 
 ---
 
 ## 1. Audit Methodology & Test Environment
 
-To guarantee that KarBaar's voice-first interaction never introduces financial discrepancies, all state-modifying functions were extracted and executed against a strict headless Node.js test harness. The test runner simulates consecutive retail transactions, partial credit recoveries, operational expenses, duplicate network clicks, and multi-step LIFO rollbacks.
+To test whether KarBaar's voice-first interaction preserves financial consistency, all state-modifying functions were extracted and executed against a strict headless Node.js test harness. The test runner simulates consecutive retail transactions, partial credit recoveries, operational expenses, duplicate network clicks, and multi-step LIFO rollbacks; this local harness is not a field reliability guarantee.
 
 - **Test Runner:** Standalone V8 Headless Harness (`generate_tests.py` / `node`)
 - **Evaluated Core Functions:**
@@ -22,7 +22,7 @@ To guarantee that KarBaar's voice-first interaction never introduces financial d
 
 ---
 
-## 2. Comprehensive Test Matrix (24/24 Empirical Proof)
+## 2. Comprehensive Test Matrix (24/24 Local Deterministic Harness Evidence)
 
 | Test ID | Scenario & Input | Initial State | Expected Post-State | Empirical Actual Result | Verdict |
 | :---: | :--- | :--- | :--- | :--- | :---: |

@@ -1,0 +1,23 @@
+{
+  "releaseCandidate": "v6.2-ui",
+  "baseline": "v6.1",
+  "deployArtifact": "karbaar-v6.2-netlify.zip",
+  "deployBytes": 1389974,
+  "deploySha256": "6e7b87fa3739bbd2e8dfa0e0b57a6ef365c26308207bb2f295160a9546f002d9",
+  "productionHashes": {
+    "public/index.html": "046c3108654df75acb51c639dc64d0353f0282ff99ebf3c55c3ac4d36ed8ecb7",
+    "public/js/auth-shell.js": "2fe01d506579fc50ac1bd4785d957da547fabe13e731f38148d2841272526916",
+    "public/js/judge-center.js": "cdcbaed66e312026a4a821762bf67656410deeb94f2c1a3367db643324ad4ad5"
+  },
+  "testResults": {
+    "allLocal": "PASS (exit 0)",
+    "financial": "24/24",
+    "security": "23/23 mocked",
+    "inline": "24/24 VM",
+    "dashboard": "13/13 VM",
+    "browserV6.2": "BLOCKED / NOT VERIFIED",
+    "browserV6.1": "70/70 historical evidence",
+    "liveGemini": "NOT RUN"
+  },
+  "deploymentStatus": "NOT DEPLOYED"
+}
