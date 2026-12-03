@@ -1,5 +1,6 @@
 [build]
-  publish = "."
+  command = "npm run build"
+  publish = "public"
   functions = "netlify/functions"
 
 [functions]
@@ -17,12 +18,6 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "microphone=(self)"
-
-# Ensure serverless functions are never intercepted by SPA fallback
-[[redirects]]
-  from = "/.netlify/*"
-  to = "/.netlify/:splat"
-  status = 200
 
 [[redirects]]
   from = "/*"

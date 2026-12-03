@@ -1,0 +1,21 @@
+# E2E Failure Classification (`tests/e2e_tier1_latest.json`)
+
+- **Total Executed:** 70 (`30 PASS`, `40 FAIL`, `exit 1`, `155453ms`)
+- **Category A — Stale or Outdated UI Selector (21):**
+  - Absent `#google-signin-btn` / Google Sign-In flow (6): `T1-F01-01`, `T1-F03-01`..`05`
+  - Absent `#account-menu-btn` / account dropdown (6): `T1-F01-04`, `T1-F05-01`..`05`
+  - Absent Forgot Password panel/flow (5): `T1-F02-01`..`05`
+  - Absent `#workspace-menubar` (1): `T1-F04-03`
+  - Legacy i18n / menubar selector timeouts (3): `T1-F06-02`..`04`
+- **Category B — Incorrect Test Expectation / Intended Redesign (7):**
+  - `T1-F01-02`: `sandbox_credentials` vs `credentials` (`js/auth-shell.js:352`)
+  - `T1-F07-01`..`05`: `#workspace-search-input` removed in simplified UI
+  - `T1-F08-05`: `#notif-btn` removed in simplified UI
+- **Category C — Genuine Application Defect (1 — Resolved in Phase 04):**
+  - `T1-F08-01`: `index.html:824` lacked `id="stat-baki-customers"` for `js/ui-views.js:191-192` (fixed in Phase 04).
+- **Category G — Inconclusive State Mismatch (8):**
+  - `T1-F08-04`, `T1-F11-01`, `T1-F11-02`, `T1-F11-04` (4 vs 6 products rendered)
+  - `T1-F09-01`, `T1-F09-02` (transaction auto-calc / restock)
+  - `T1-F09-05`, `T1-F14-04` (`localStorage.getItem('karbaar_inventory')` returned `null`)
+- **Category H — Harness / Mock Mismatch (3):**
+  - `T1-F13-02`, `T1-F13-03`, `T1-F13-04` (`mockNetlifyAi` stub in `tests/e2e_runner.js:291-306` forces offline fallback instead of HITL payload)

@@ -1,25 +1,12 @@
-# OS generated files
-Thumbs.db
-Thumbs.db:encryptable
-ehthumbs.db
-ehthumbs_vista.db
-*.stackdump
-[Dd]esktop.ini
-$RECYCLE.BIN/
-.DS_Store
-
-# Editor directories and files
-.idea/
-.vscode/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Local environment & temporary files
+node_modules/
 .env
-.env.local
+.env.*
+!.env.example
+.netlify/
+public/
+dist/
+coverage/
 *.log
-scratch/
-tmp/
+tests/e2e_tier1_*.json
+.DS_Store
+Thumbs.db

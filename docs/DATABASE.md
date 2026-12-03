@@ -9,7 +9,7 @@
 ---
 
 ## 1. Design Philosophy: Local-First & Sovereign Data
-Micro-merchants in Bangladesh (মুদির দোকান) prioritize absolute privacy, zero recurring cloud hosting costs, and 100% uninterrupted offline usability in areas with erratic connectivity.
+Micro-merchants in Bangladesh (মুদির দোকান) prioritize absolute privacy, zero recurring cloud hosting costs, and local bookkeeping fallback when the app is loaded in areas with erratic connectivity (full app-shell caching is not yet verified).
 * **Zero Remote DB Dependency:** Financial records reside strictly in the merchant's private browser memory.
 * **Zero Data Exfiltration:** Neither customer phone numbers nor financial ledger balances are uploaded to external databases.
 * **Deterministic Migrations:** State versions are tagged (`karbaar_v3_nov2026_prices`) ensuring automated schema evolution without data loss.
